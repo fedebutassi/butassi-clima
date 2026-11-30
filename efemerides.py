@@ -47,6 +47,19 @@ def pag(css, body):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{BASE}{css}</style></head><body>{body}</body></html>'
 
 
+# A: atardecer con las manos pasando el mate.
+A = pag("""
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,74,30,.88) 0%,rgba(26,74,30,.55) 26%,rgba(26,74,30,0) 46%,rgba(26,74,30,0) 62%,rgba(26,74,30,.75) 80%,rgba(26,74,30,.95) 100%)}
+.top{position:absolute;top:250px;left:0;right:0;text-align:center}.top img{height:120px}
+h1{margin-top:22px;font-size:96px;line-height:1.02;font-weight:800;letter-spacing:-.01em}
+.bot{position:absolute;bottom:270px;left:80px;right:80px;text-align:center}
+.t{font-size:44px;line-height:1.3;font-weight:600}
+.m{margin-top:34px}""",
+        f'<div class="bg" style="background-image:url({foto(FOTO_ATARDECER, 1080, 1920, 0.55)})"></div><div class="ov"></div>'
+        f'<div class="top"><img src="{LOGO}"><div class="eb" style="margin-top:44px">30 DE NOVIEMBRE</div>'
+        '<div class="rule"></div><h1>Día Nacional<br>del Mate</h1></div>'
+        '<div class="bot"><div class="t">El primero es para el cebador.<br>Y el &laquo;gracias&raquo;, cuando<br>ya no querés más.</div>' + PIE + '</div>')
+
 # B: primer plano del mate, texto abajo.
 B = pag("""
 .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,74,30,.75) 0%,rgba(26,74,30,0) 22%,rgba(26,74,30,0) 48%,rgba(26,74,30,.85) 66%,rgba(26,74,30,.97) 100%)}
@@ -95,7 +108,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         br = p.chromium.launch()
         pg = br.new_page(viewport={"width": 1080, "height": 1920})
-        for n, h in [("mate-b-primer-plano", B), ("mate-c-marco", C), ("mate-d-encuesta", D)]:
+        for n, h in [("dia-del-mate-2026", A), ("mate-b-primer-plano", B), ("mate-c-marco", C), ("mate-d-encuesta", D)]:
             pg.set_content(h, wait_until="load")
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(200)
