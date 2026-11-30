@@ -58,7 +58,7 @@ h1{margin-top:22px;font-size:96px;line-height:1.02;font-weight:800;letter-spacin
         f'<div class="bg" style="background-image:url({foto(FOTO_ATARDECER, 1080, 1920, 0.55)})"></div><div class="ov"></div>'
         f'<div class="top"><img src="{LOGO}"><div class="eb" style="margin-top:44px">30 DE NOVIEMBRE</div>'
         '<div class="rule"></div><h1>Día Nacional<br>del Mate</h1></div>'
-        '<div class="bot"><div class="t">El primero es para el cebador.<br>Y el &laquo;gracias&raquo;, cuando<br>ya no querés más.</div>' + PIE + '</div>')
+        '<div class="bot"><div class="t">Hay costumbres que<br>no se explican:<br>se comparten.</div>' + PIE + '</div>')
 
 # B: primer plano del mate, texto abajo.
 B = pag("""
