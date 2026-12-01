@@ -33,7 +33,7 @@ COORDS = {
     "San Agustín": (-64.374, -31.976, "abajo"),
     "Corralito": (-64.192, -32.026, "der"),
     "Almafuerte": (-64.255, -32.193, "abajo"),
-    "Río Tercero": (-64.114, -32.173, "arriba"),
+    "Río Tercero": (-64.114, -32.173, "der-alto"),
     "Tancacha": (-63.980, -32.242, "abajo"),
     "Pampayasta": (-63.645, -32.245, "arriba"),
     "Oliva": (-63.569, -32.041, "der"),
@@ -140,7 +140,7 @@ def svg_zona(registros, ancho=920, alto=800):
         r = 14 + 30 * math.sqrt(mm / maxmm)
         puntos += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.5"/>'
                    f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5" fill="#fff"/>')
-        dx, dy, anc = {"der": (r + 12, 0, "start"), "izq": (-r - 12, 0, "end"),
+        dx, dy, anc = {"der": (r + 12, 0, "start"), "der-alto": (r + 10, -30, "start"), "izq": (-r - 12, 0, "end"),
                        "arriba": (0, -r - 42, "middle"), "abajo": (0, r + 40, "middle")}[lado]
         puntos += (f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anc}" font-family="Open Sans" fill="#fff" stroke="#1f4f22" stroke-width="7" stroke-linejoin="round" paint-order="stroke">'
                    f'<tspan font-size="34" font-weight="800">{mm:g} mm</tspan>'
@@ -151,33 +151,42 @@ def svg_zona(registros, ancho=920, alto=800):
 
 
 def placas(d):
+    """Mismo diseño que el carrusel "La semana en el agro" (resumen.py)."""
+    import resumen as R
+    f = lambda n: R.fondo_uri(os.path.join(FONDOS, n))
     total = 4 if d.get("alerta") else 3
     fuente = f"Fuente: {d['fuente']}."
-    out = []
-    out.append(("1-tapa", pagina(1, total,
-        f'<div class="eb">Lluvia en la zona</div><div class="rule"></div>'
-        f'<h1 class="xl">Así llovió<br>anoche</h1><div class="sub">{d["periodo"]}</div>',
-        "", True, '<div class="desl">Deslizá →</div>', foto("lluvia-01.jpg"),
-        "linear-gradient(180deg,rgba(26,74,30,.92) 0%,rgba(26,74,30,.7) 38%,rgba(26,74,30,.15) 62%,rgba(26,74,30,.85) 100%)")))
-    out.append(("2-mapa", pagina(2, total,
-        f'<div class="eb">Milímetros acumulados</div><div class="rule"></div>'
-        f'<div style="margin-top:34px">{svg_zona(d["registros"])}</div>',
-        fuente, True, "", foto("lluvia-05.jpg"),
-        "linear-gradient(180deg,rgba(26,74,30,.95),rgba(26,74,30,.9))")))
-    dets = "".join(f'<div class="card"><b>{t}</b><span>{s}</span></div>' for t, s in d["detalles"])
-    out.append(("3-detalle", pagina(3, total,
-        f'<div class="eb">Cómo fue la lluvia</div><div class="rule"></div><div class="det">{dets}</div>',
-        fuente, True, "", foto("lluvia-02.jpg"),
-        "linear-gradient(180deg,rgba(26,74,30,.9),rgba(26,74,30,.75) 50%,rgba(26,74,30,.92))")))
+    maxloc, maxmm = max(d["registros"].items(), key=lambda t: t[1])
+    etiquetas = ["Milímetros", "Detalle"] + (["Alerta"] if d.get("alerta") else [])
+    pills = "".join(f'<span class="pill">{x}</span>' for x in etiquetas)
+    out = [("1-tapa", R.pagina(1, total,
+        f'<div class="eyebrow">Lluvia en la zona · {d["periodo"]}</div>'
+        f'<div class="rule"></div><h1 class="xl">Así llovió<br>anoche</h1>'
+        f'<div class="sub">Cuánto cayó en cada localidad<br>de la zona.</div>'
+        f'<div class="abajo"><div class="temas-t">En este carrusel</div><div class="temas">{pills}</div></div>',
+        "", f("lluvia-01.jpg"), "hero", extra='<div class="desliza">Deslizá <span>→</span></div>', full=True))]
+    out.append(("2-mapa", R.pagina(2, total,
+        f'<div><span class="chip">Milímetros</span></div>'
+        f'<div class="t2" style="margin-top:30px">Cuánto llovió en la zona</div>'
+        f'<div style="margin-top:34px">{svg_zona(d["registros"], 920, 700)}</div>',
+        fuente, f("lluvia-05.jpg"), "dato")))
+    det = d["detalles"]
+    out.append(("3-detalle", R.pagina(3, total,
+        f'<div><span class="chip">Detalle</span></div>'
+        f'<div class="dato">{maxmm:g} mm</div><div class="dato-t">el máximo, en {maxloc}</div>'
+        f'<div class="t2">{det[0][0]}</div>' + (f'<div class="b2">{det[0][1]}</div>' if det[0][1] else "")
+        + "".join(f'<div class="abajo card barra imp" style="margin-top:22px"><div class="imp-t">{t}</div>'
+                  f'<div class="imp-b">{x}</div></div>' if i == 0 else
+                  f'<div class="card barra imp" style="margin-top:22px"><div class="imp-t">{t}</div>'
+                  f'<div class="imp-b">{x}</div></div>' for i, (t, x) in enumerate(det[1:])),
+        fuente, f("lluvia-02.jpg"), "dato", full=True)))
     if d.get("alerta"):
-        fondo_chip, texto_chip = NIVELES[d.get("nivel", "naranja")]
-        out.append(("4-alerta", pagina(4, total,
-            f'<div><span class="chip" style="background:{fondo_chip};color:{texto_chip}">'
-            f'ALERTA {d.get("nivel", "naranja").upper()}</span></div>'
-            f'<h1 style="margin-top:36px">{d["alerta"]}</h1>'
-            f'<div class="sub abajo">Si cambia, te avisamos en nuestras historias.</div>',
-            "Fuente: Servicio Meteorológico Nacional.", True, "", foto("lluvia-03.jpg", 0.4),
-            "linear-gradient(180deg,rgba(26,74,30,.92) 0%,rgba(26,74,30,.6) 45%,rgba(26,74,30,.92) 100%)")))
+        fc, tc = NIVELES[d.get("nivel", "naranja")]
+        out.append(("4-alerta", R.pagina(4, total,
+            f'<div><span class="chip" style="background:{fc};color:{tc}">Alerta {d.get("nivel", "naranja")}</span></div>'
+            f'<div class="t2 solo">{d["alerta"]}</div>'
+            f'<div class="b2">Si cambia, te avisamos en nuestras historias.</div>',
+            "Fuente: Servicio Meteorológico Nacional.", f("lluvia-03.jpg"), "dato")))
     return out
 
 

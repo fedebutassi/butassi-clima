@@ -11,9 +11,18 @@
     "Corralito": 9
   },
   "detalles": [
-    ["Cerca de la medianoche", "Ahí se concentró la mayor parte del agua."],
-    ["Más al sur que al norte", "Almafuerte, Tancacha y Río Tercero recibieron más que Corralito, Despeñaderos y San Agustín."],
-    ["Sin granizo", "No hubo reportes de granizo en la zona."]
+    [
+      "El agua se concentró cerca de la medianoche",
+      ""
+    ],
+    [
+      "Más al sur que al norte",
+      "Almafuerte, Tancacha y Río Tercero recibieron más que Corralito, Despeñaderos y San Agustín."
+    ],
+    [
+      "Sin granizo",
+      "No hubo reportes de granizo en la zona."
+    ]
   ],
   "alerta": "Hoy martes sigue la alerta naranja por tormentas en Córdoba.",
   "nivel": "naranja",
