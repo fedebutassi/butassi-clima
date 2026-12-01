@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-01",
+  "periodo": "Lunes 30/11 a martes 1/12",
+  "registros": {
+    "Almafuerte": 50,
+    "Tancacha": 35,
+    "Río Tercero": 29,
+    "Pampayasta": 25,
+    "San Agustín": 14,
+    "Despeñaderos": 11,
+    "Corralito": 9
+  },
+  "detalles": [
+    ["Cerca de la medianoche", "Ahí se concentró la mayor parte del agua."],
+    ["Más al sur que al norte", "Almafuerte, Tancacha y Río Tercero recibieron más que Corralito, Despeñaderos y San Agustín."],
+    ["Sin granizo", "No hubo reportes de granizo en la zona."]
+  ],
+  "alerta": "Hoy martes sigue la alerta naranja por tormentas en Córdoba.",
+  "nivel": "naranja",
+  "fuente": "red de estaciones OHMC · Ministerio de Bioagroindustria de Córdoba"
+}
