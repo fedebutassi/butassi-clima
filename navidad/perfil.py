@@ -2,7 +2,8 @@
 import os, re, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from logo_gorro import GORRO
+import base64
+GORRO_PNG = "data:image/png;base64," + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gorro.png"), "rb").read()).decode()
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = re.search(r'd="([^"]+)"', open(os.path.join(RAIZ, "assets", "b-isotipo.svg")).read()).group(1)
 VERDE = "#1EA74D"
@@ -10,7 +11,7 @@ VERDE = "#1EA74D"
 def html(gorro):
     # Con gorro la B baja y se achica un poco para dejarle lugar arriba.
     bw, bl, bt = (700, 205, 210) if gorro else (780, 160, 120)
-    g = (f'<div style="position:absolute;left:290px;top:40px;width:520px;transform:rotate(-10deg);filter:drop-shadow(0 0 7px rgba(0,0,0,.30))">{GORRO}</div>'
+    g = (f'<img src="{GORRO_PNG}" style="position:absolute;left:250px;top:70px;width:600px;transform:rotate(-8deg)">'
          if gorro else "")
     return f"""<!doctype html><html><head><style>*{{margin:0;padding:0}}html,body{{background:transparent}}</style></head><body>
 <div id="x" style="position:relative;width:1080px;height:1080px;border-radius:50%;background:#fff;overflow:hidden;
