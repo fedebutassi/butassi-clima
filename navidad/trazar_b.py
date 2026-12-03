@@ -7,9 +7,9 @@ im = Image.open(os.path.join(RAIZ, "assets", "logo.png")).convert("RGBA").crop((
 fondo = Image.new("RGBA", (188, 216), (0, 0, 0, 0)); fondo.paste(im, (10, 10)); im = fondo
 a = np.array(im).astype(float); alfa = a[..., 3] * ((a[..., 1] - a[..., 0]) > 30)
 K = 12
-g = Image.fromarray(alfa.astype("uint8")).resize((188 * K, 216 * K), Image.BICUBIC).filter(ImageFilter.GaussianBlur(K * .6))
+g = Image.fromarray(alfa.astype("uint8")).resize((188 * K, 216 * K), Image.BICUBIC).filter(ImageFilter.GaussianBlur(K * 1.1))
 bm = np.array(g) > 128
-path = potrace.Bitmap(~bm).trace(turdsize=50, alphamax=1.0, opticurve=True, opttolerance=0.3)
+path = potrace.Bitmap(~bm).trace(turdsize=50, alphamax=1.2, opticurve=True, opttolerance=1.0)
 d = []
 for c in path:
     s = c.start_point; d.append(f"M{s.x/K-10:.2f},{s.y/K-10:.2f}")
