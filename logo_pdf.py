@@ -14,12 +14,13 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:"Open Sans";src:url({FUENTE});font-weight:300 800}}
 @page{{size:130mm 100mm;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:130mm;height:100mm;font-family:"Open Sans",Arial,sans-serif;color:#1B823B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7mm}}
-.caja{{width:110mm;height:55mm;border:1.6mm solid #2E7D32;border-radius:7mm;display:flex;align-items:center;justify-content:center}}
+.caja{{width:110mm;height:62mm;flex-direction:column;gap:3.5mm;border:1.6mm solid #2E7D32;border-radius:7mm;display:flex;align-items:center;justify-content:center}}
 .caja img{{width:82mm}}
+.bajada{{font-size:11pt;font-weight:700;letter-spacing:.08em;color:#D4A017}}
 .datos{{display:flex;align-items:center;gap:5mm;font-size:13pt}}
 .ig{{display:flex;align-items:center;gap:2mm;font-weight:700}}
 </style></head><body>
-<div class="caja"><img src="{LOGO}"></div>
+<div class="caja"><img src="{LOGO}"><div class="bajada">SERVICIOS DE APOYO AGRÍCOLA</div></div>
 <div class="datos"><span class="ig">{IG}@butassihnos</span><span style="opacity:.6">·</span><span class="ig">{WEB}butassihnos.com.ar</span></div>
 </body></html>"""
 if __name__ == "__main__":
