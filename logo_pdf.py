@@ -3,6 +3,9 @@ import base64, os
 from playwright.sync_api import sync_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 b = lambda p, m: f"data:{m};base64," + base64.b64encode(open(os.path.join(AQUI, p), "rb").read()).decode()
+WEB = ('<svg viewBox="0 0 24 24" fill="none" stroke="#1B823B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+       'style="width:6mm;height:6mm"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>'
+       '<path d="M2 12h20"/></svg>')
 LOGO, FUENTE = b("assets/logo.png", "image/png"), b("assets/fonts/OpenSans.ttf", "font/ttf")
 IG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#1B823B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
       'style="width:6mm;height:6mm"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/>'
@@ -17,7 +20,7 @@ body{{width:130mm;height:100mm;font-family:"Open Sans",Arial,sans-serif;color:#1
 .ig{{display:flex;align-items:center;gap:2mm;font-weight:700}}
 </style></head><body>
 <div class="caja"><img src="{LOGO}"></div>
-<div class="datos"><span class="ig">{IG}@butassihnos</span><span style="opacity:.6">·</span><span>butassihnos.com.ar</span></div>
+<div class="datos"><span class="ig">{IG}@butassihnos</span><span style="opacity:.6">·</span><span class="ig">{WEB}butassihnos.com.ar</span></div>
 </body></html>"""
 if __name__ == "__main__":
     out = os.path.join(AQUI, "salida"); os.makedirs(out, exist_ok=True)
