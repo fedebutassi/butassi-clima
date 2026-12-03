@@ -8,23 +8,25 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = re.search(r'd="([^"]+)"', open(os.path.join(RAIZ, "assets", "b-isotipo.svg")).read()).group(1)
 VERDE = "#1EA74D"
 
-def html(gorro):
+def html(gorro, borde=False):
     # Con gorro la B baja y se achica un poco para dejarle lugar arriba.
     bw, bl, bt = (700, 205, 210) if gorro else (780, 160, 120)
     g = (f'<img src="{GORRO_PNG}" style="position:absolute;left:250px;top:70px;width:600px;transform:rotate(-8deg)">'
          if gorro else "")
+    trazo = ' stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke"' if borde else ""
     return f"""<!doctype html><html><head><style>*{{margin:0;padding:0}}html,body{{background:transparent}}</style></head><body>
 <div id="x" style="position:relative;width:1080px;height:1080px;border-radius:50%;background:#fff;overflow:hidden;
  box-shadow:inset 0 0 0 10px #2b2b2b">
  <svg viewBox="0 0 168 196" style="position:absolute;left:{bl}px;top:{bt}px;width:{bw}px;overflow:visible;
-  filter:drop-shadow(0 0 9px rgba(0,0,0,.28))"><path fill="{VERDE}" fill-rule="evenodd" d="{D}"/></svg>{g}
+  filter:drop-shadow(0 0 9px rgba(0,0,0,.28))"><path fill="{VERDE}" fill-rule="evenodd" d="{D}"{trazo}/></svg>{g}
 </div></body></html>"""
 
 if __name__ == "__main__":
     out = os.path.join(RAIZ, "salida", "navidad"); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(device_scale_factor=2, viewport={"width": 1080, "height": 1080})
-        for n, gorro in [("perfil-b-alta.png", False), ("perfil-b-navidad.png", True)]:
-            pg.set_content(html(gorro)); pg.wait_for_timeout(150)
+        for n, gorro, borde in [("perfil-b-alta.png", False, False), ("perfil-b-navidad.png", True, False),
+                                 ("perfil-b-borde.png", False, True)]:
+            pg.set_content(html(gorro, borde)); pg.wait_for_timeout(150)
             pg.locator("#x").screenshot(path=os.path.join(out, n), omit_background=True); print(n)
         b.close()
