@@ -140,7 +140,7 @@ def svg_zona(registros, ancho=920, alto=800):
         r = 14 + 30 * math.sqrt(mm / maxmm)
         puntos += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.5"/>'
                    f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5" fill="#fff"/>')
-        dx, dy, anc = {"der": (r + 12, 0, "start"), "der-alto": (r + 10, -30, "start"), "izq": (-r - 12, 0, "end"),
+        dx, dy, anc = {"der": (r + 12, 0, "start"), "der-alto": (r + 10, -30, "start"), "der-sube": (r + 8, -48, "start"), "izq-alto": (-r - 10, -30, "end"), "izq": (-r - 12, 0, "end"),
                        "arriba": (0, -r - 42, "middle"), "abajo": (0, r + 40, "middle")}[lado]
         puntos += (f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anc}" font-family="Open Sans" fill="#fff" stroke="#1f4f22" stroke-width="7" stroke-linejoin="round" paint-order="stroke">'
                    f'<tspan font-size="34" font-weight="800">{mm:g} mm</tspan>'
