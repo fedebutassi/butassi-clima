@@ -3,25 +3,67 @@
   "dia": "Miércoles 9 de diciembre",
   "titulo": "Así llovió<br>esta madrugada<br>en la zona",
   "bajada": "El agua cayó entre las 4 y las 7 h",
-  "registros": {"Despeñaderos": 51.8, "Pampayasta Norte": 36.2, "Tancacha": 30.6, "Almafuerte": 29.6,
-                "Corralito": 28.8, "San Agustín": 25.0, "Río Tercero": 18.0},
-  "sin_estacion": ["Monte Ralo", "Villa Ascasubi", "Las Bajadas"],
+  "registros": {
+    "Despeñaderos": 51.8,
+    "Pampayasta Norte": 36.2,
+    "Tancacha": 30.6,
+    "Almafuerte": 29.6,
+    "Corralito": 28.8,
+    "San Agustín": 25.0,
+    "Río Tercero": 18.0
+  },
+  "sin_estacion": [
+    "Monte Ralo",
+    "Villa Ascasubi",
+    "Las Bajadas"
+  ],
   "nota_mapa": "Acumulado hasta las 9 h del 9/12.",
   "cierre_ranking": "Toda la zona recibió agua, entre 18 y 52 mm",
   "que_paso": [
-    ["Horario", "La lluvia arrancó cerca de las 4 y casi toda cayó antes de las 7."],
-    ["Intensidad", "En Despeñaderos cayeron 20,6 mm en un solo registro de la estación. Fue un chaparrón fuerte y corto."],
-    ["Granizo", "No hubo reportes de granizo en la zona."],
-    ["Hoy", "Sigue la alerta por tormentas en Córdoba, con mejora prevista desde el mediodía."]
+    [
+      "Horario",
+      "La lluvia arrancó cerca de las 4 y casi toda cayó antes de las 7."
+    ],
+    [
+      "Intensidad",
+      "En Despeñaderos cayeron 20,6 mm en un solo registro de la estación. Fue un chaparrón fuerte y corto."
+    ],
+    [
+      "Granizo",
+      "No hubo reportes de granizo en la zona."
+    ],
+    [
+      "Hoy",
+      "Sigue la alerta por tormentas en Córdoba, con mejora prevista desde el mediodía."
+    ]
   ],
   "datos": [
-    ["Fuente", "Red de estaciones meteorológicas de la Provincia (OHMC y Ministerio de Bioagroindustria)."],
-    ["Período", "Lluvia acumulada en 24 h hasta las 8:50/9:00 del 9/12. El martes no llovió, así que todo el número corresponde a la madrugada."],
-    ["Alcance", "Cada estación mide un punto. En tu campo puede haber caído más o menos."],
-    ["Sin estación", "Monte Ralo, Villa Ascasubi y Las Bajadas."],
-    ["Granizo", "Las estaciones no lo miden. El dato sale de reportes publicados."],
-    ["Preliminar", "Si hoy vuelve a llover, el acumulado cambia."]
+    [
+      "Fuente",
+      "Red de estaciones meteorológicas de la Provincia (OHMC y Ministerio de Bioagroindustria)."
+    ],
+    [
+      "Período",
+      "Lluvia acumulada en 24 h hasta las 8:50/9:00 del 9/12. El martes no llovió, así que todo el número corresponde a la madrugada."
+    ],
+    [
+      "Alcance",
+      "Cada estación mide un punto. En tu campo puede haber caído más o menos."
+    ],
+    [
+      "Sin estación",
+      "Monte Ralo, Villa Ascasubi y Las Bajadas."
+    ],
+    [
+      "Granizo",
+      "Las estaciones no lo miden. El dato sale de reportes publicados."
+    ],
+    [
+      "Preliminar",
+      "Si hoy vuelve a llover, el acumulado cambia."
+    ]
   ],
   "cta": "¿Cuánto marcó tu pluviómetro?<br>Contanos en los comentarios.",
-  "fuente": "Red de estaciones OHMC · Min. de Bioagroindustria de Córdoba"
+  "fuente": "Red de estaciones OHMC · Min. de Bioagroindustria de Córdoba",
+  "cta2": "Seguí a @butassihnos para ver la pizarra de todos los días y cuánto llueve en la zona."
 }

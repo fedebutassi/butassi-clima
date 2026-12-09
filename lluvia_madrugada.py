@@ -26,9 +26,10 @@ EXTRA_CSS = """
 .bar.lider .n,.bar.lider .v{color:#2E7D32}
 .lista .card{margin-top:18px;padding:30px 36px 28px}
 .lista .imp-b{font-size:29px;margin-top:8px}
-.filas .fila{padding:16px 0;border-top:2px solid #DCE5DC;font-size:25px;line-height:1.38;color:#1A4A1E}
+.filas .fila{padding:12px 0;border-top:2px solid #DCE5DC;font-size:24px;line-height:1.38;color:#1A4A1E}
 .filas .fila:first-child{border-top:0}
 .filas .fila b{color:#2E7D32;font-weight:700;margin-right:8px}
+.cta2{margin-top:18px;font-size:30px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.92)}
 .cta{font-size:46px;line-height:1.15;font-weight:700}
 .leyenda{margin-top:18px;font-size:24px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:12px}
 .leyenda i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.35);display:inline-block}
@@ -100,7 +101,8 @@ def placas(d):
         '<div><span class="chip">Los datos</span></div>'
         '<div class="t2" style="margin-top:26px">De dónde salen los datos</div>'
         f'<div class="card filas" style="margin-top:30px;padding:14px 38px">{filas}</div>'
-        f'<div class="abajo cta">{d["cta"]}</div>',
+        f'<div class="abajo cta">{d["cta"]}</div>'
+        + (f'<div class="cta2">{d["cta2"]}</div>' if d.get("cta2") else ""),
         "", f("lluvia-04.jpg"), "cierre", full=True)))
     return [(n, css(h)) for n, h in out]
 
