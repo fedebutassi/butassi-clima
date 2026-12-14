@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-14",
+  "formato": "corto",
+  "dia": "Domingo 13 a lunes 14 de diciembre",
+  "titulo": "Lluvia de anoche<br>en la zona",
+  "destacado": "Entre 6 y 19 mm",
+  "registros": {"Pampayasta Norte": 19.4, "San Agustín": 18.8, "Corralito": 17.6, "Almafuerte": 13.6,
+                "Despeñaderos": 11.6, "Tancacha": 9.0, "Río Tercero": 6.0},
+  "sin_estacion": ["Monte Ralo", "Villa Ascasubi", "Las Bajadas"],
+  "nota_mapa": "Acumulado 24 h hasta las 9:30 del 14/12.",
+  "que_paso": [
+    ["Horario", "Casi toda el agua cayó entre la medianoche y las 7."],
+    ["Lluvia despareja", "En San Agustín cayeron 12 de sus 18,8 mm en un solo chaparrón."],
+    ["Granizo", "No hubo reportes en la zona."]
+  ],
+  "fuente_larga": "Fuente: Red de estaciones OHMC / Ministerio de Bioagroindustria de Córdoba. Son datos preliminares, y cada estación mide un solo punto. Sin estación: Monte Ralo, Villa Ascasubi y Las Bajadas.",
+  "cta": "¿Cuánto marcó tu pluviómetro?<br>Contanos en los comentarios.",
+  "fuente": "Red de estaciones OHMC · Min. de Bioagroindustria de Córdoba"
+}

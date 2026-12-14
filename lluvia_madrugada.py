@@ -107,12 +107,40 @@ def placas(d):
     return [(n, css(h)) for n, h in out]
 
 
+def placas_corto(d):
+    """3 placas: tapa, mapa, qué pasó + fuente + CTA."""
+    f = lambda n: R.fondo_uri(os.path.join(L.FONDOS, n))
+    css = lambda h: h.replace("</style>", EXTRA_CSS + "</style>")
+    T = 3
+    fuente = f"Fuente: {d['fuente']}."
+    out = [("1-tapa", R.pagina(1, T,
+        f'<div class="eyebrow">Lluvia en la zona · {d["dia"]}</div><div class="rule"></div>'
+        f'<h1 style="font-size:104px;line-height:1.02;margin-top:34px">{d["titulo"]}</h1>'
+        f'<div class="abajo"><div class="temas-t">Destacado</div>'
+        f'<div class="dato" style="margin-top:0;font-size:118px">{d["destacado"]}</div></div>',
+        "", f("lluvia-01.jpg"), "hero", extra='<div class="desliza">Deslizá <span>→</span></div>', full=True))]
+    out.append(("2-mapa", R.pagina(2, T,
+        '<div><span class="chip">Mapa</span></div>'
+        '<div class="t2" style="margin-top:26px">Milímetros por localidad</div>'
+        f'<div style="margin-top:28px">{mapa(d)}</div>'
+        '<div class="leyenda"><i></i>En gris: sin estación</div>',
+        f'{d["nota_mapa"]} {fuente}', f("lluvia-05.jpg"), "dato")))
+    out.append(("3-que-paso", R.pagina(3, T,
+        '<div><span class="chip">Qué pasó</span></div>'
+        '<div class="lista">' + "".join(f'<div class="card barra imp"><div class="imp-t">{t}</div><div class="imp-b">{x}</div></div>'
+                                       for t, x in d["que_paso"]) + '</div>'
+        f'<div class="abajo cta">{d["cta"]}</div>',
+        d["fuente_larga"], f("lluvia-03.jpg"), "cierre", full=True)
+        .replace("</style>", ".wrap.full{bottom:290px}</style>")))
+    return [(n, css(h)) for n, h in out]
+
+
 if __name__ == "__main__":
     d = json.load(open(sys.argv[1]))
     salida = os.path.join(AQUI, "salida", "lluvia", d["fecha"]); os.makedirs(salida, exist_ok=True)
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1080, "height": 1350})
-        for n, h in placas(d):
+        for n, h in (placas_corto(d) if d.get("formato") == "corto" else placas(d)):
             pg.set_content(h, wait_until="load"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
             alto = pg.evaluate("Math.max(...[...document.querySelectorAll('.wrap')].map(w=>w.getBoundingClientRect().bottom))")
             pie = pg.evaluate("(document.querySelector('.pie')||{getBoundingClientRect:()=>({top:1350})}).getBoundingClientRect().top")
