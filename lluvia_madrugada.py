@@ -72,8 +72,9 @@ def placas(d):
         f'<h1 style="font-size:96px;line-height:1.02;margin-top:34px">{d["titulo"]}</h1>'
         f'<div class="sub">{d["bajada"]}</div>'
         f'<div class="abajo"><div class="temas-t">Destacado</div>'
-        f'<div class="dato" style="margin-top:0;font-size:132px">Hasta {mm(maxmm)} mm</div>'
-        f'<div class="dato-t">en {maxloc}</div></div>',
+        + (f'<div class="dato" style="margin-top:0;font-size:118px">{d["destacado"]}</div></div>' if d.get("destacado") else
+           f'<div class="dato" style="margin-top:0;font-size:132px">Hasta {mm(maxmm)} mm</div>'
+           f'<div class="dato-t">en {maxloc}</div></div>'),
         "", f("lluvia-01.jpg"), "hero", extra='<div class="desliza">Deslizá <span>→</span></div>', full=True))]
     out.append(("2-mapa", R.pagina(2, T,
         '<div><span class="chip">Mapa</span></div>'
@@ -95,7 +96,7 @@ def placas(d):
         '<div><span class="chip">Qué pasó</span></div>'
         '<div class="lista">' + "".join(f'<div class="card barra imp"><div class="imp-t">{t}</div><div class="imp-b">{x}</div></div>'
                                        for t, x in d["que_paso"]) + '</div>',
-        fuente + " Alerta: Servicio Meteorológico Nacional.", f("lluvia-03.jpg"), "dato")))
+        fuente + (" Alerta: Servicio Meteorológico Nacional." if any(t == "Hoy" for t, _ in d["que_paso"]) else ""), f("lluvia-03.jpg"), "dato")))
     filas = "".join(f'<div class="fila"><b>{t}.</b>{x}</div>' for t, x in d["datos"])
     out.append(("5-datos", R.pagina(5, T,
         '<div><span class="chip">Los datos</span></div>'
