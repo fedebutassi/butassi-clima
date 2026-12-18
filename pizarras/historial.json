@@ -354,5 +354,16 @@
    "girasol",
    "sorgo"
   ]
+ },
+ "2026-12-17": {
+  "soja": 560000,
+  "maiz": 289800,
+  "girasol": 619850,
+  "trigo": 322000,
+  "sorgo": 297850,
+  "estimativos": [
+   "girasol",
+   "sorgo"
+  ]
  }
 }
