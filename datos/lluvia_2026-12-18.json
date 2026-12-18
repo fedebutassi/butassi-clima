@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-18",
+  "dia": "Viernes 18 de diciembre",
+  "titulo": "Así llovió<br>esta madrugada<br>en la zona",
+  "bajada": "Entre la 1 y las 4 h",
+  "registros": {"Oliva": 33.6, "Río Tercero": 22.2, "Colonia Almada": 17.6, "Almafuerte": 16.0, "Despeñaderos": 16.0,
+                "Pampayasta": 15.0, "Las Isletillas": 14.8, "San Agustín": 12.0, "Tancacha": 11.6, "Corralito": 8.0},
+  "sin_estacion": ["James Craik", "Las Bajadas", "Monte Ralo", "Villa Ascasubi"],
+  "bbox": [-64.50, -63.38, -32.52, -31.74],
+  "nota_mapa": "Lluvia entre las 00 y las 8:40 h del 18/12.",
+  "cierre_ranking": "Toda la zona recibió agua, entre 8 y 34 mm",
+  "que_paso": [
+    ["Horario", "Casi toda el agua cayó entre la 1 y las 4."],
+    ["Chaparrones fuertes", "En Río Tercero cayeron 14 mm en 10 minutos, y en Oliva casi lo mismo."],
+    ["Hoy", "Sigue la alerta naranja por tormentas hasta las 15 h."]
+  ],
+  "datos": [
+    ["Fuente", "Red de estaciones OHMC / Ministerio de Bioagroindustria de Córdoba."],
+    ["Período", "Lluvia entre las 00 y las 8:40 h del 18/12."],
+    ["Alcance", "Cada estación mide un solo punto. En tu campo puede haber caído más o menos."],
+    ["Sin estación", "James Craik, Las Bajadas, Monte Ralo y Villa Ascasubi."],
+    ["Preliminar", "Son datos preliminares."]
+  ],
+  "cta": "¿Cuánto marcó tu pluviómetro?<br>Contanos en los comentarios.",
+  "cta2": "Seguí a @butassihnos para ver la pizarra de todos los días y cuánto llueve en la zona.",
+  "fuente": "Red de estaciones OHMC · Min. de Bioagroindustria de Córdoba"
+}

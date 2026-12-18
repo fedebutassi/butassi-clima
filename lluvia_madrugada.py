@@ -14,11 +14,14 @@ L.COORDS.update({
     "San Agustín": (-64.374, -31.976, "arriba"),
     "Río Tercero": (-64.114, -32.173, "der-sube"),
 })
-SIN_ESTACION = {"Monte Ralo": (-64.240, -31.911, "der"), "Villa Ascasubi": (-63.892, -32.164, "der"),
+L.COORDS.update({"Colonia Almada": (-63.862, -32.031, "arriba"), "Las Isletillas": (-63.930, -32.470, "der"),
+                 "Pampayasta": (-63.645, -32.245, "abajo"), "Oliva": (-63.569, -32.041, "arriba")})
+SIN_ESTACION = {"James Craik": (-63.464, -32.161, "abajo"), "Monte Ralo": (-64.240, -31.911, "der"), "Villa Ascasubi": (-63.892, -32.164, "der"),
                 "Las Bajadas": (-64.330, -32.095, "izq")}
 EXTRA_CSS = """
 .bar{display:grid;grid-template-columns:320px 1fr 150px;align-items:center;gap:18px;padding:17px 0;border-top:2px solid #DCE5DC}
 .bar:first-child{border-top:0}
+.denso .bar{padding:11px 0}
 .bar .n{font-size:30px;font-weight:700;color:#1A4A1E;white-space:nowrap}
 .bar .t{height:30px;border-radius:9999px;background:#EEF3EE;overflow:hidden}
 .bar .t i{display:block;height:100%;border-radius:9999px;background:linear-gradient(135deg,#4CAF50,#2E7D32)}
@@ -54,7 +57,7 @@ def mapa(d):
     for loc in d.get("sin_estacion", []):
         lon, lat, lado = SIN_ESTACION[loc]
         x, y = ox + (lon - L.LON0) * k * esc, oy + (L.LAT1 - lat) * esc
-        dx, dy, anc = {"der": (16, 8, "start"), "izq": (-16, 8, "end"), "arriba": (0, -18, "middle")}[lado]
+        dx, dy, anc = {"der": (16, 8, "start"), "izq": (-16, 8, "end"), "arriba": (0, -18, "middle"), "abajo": (0, 32, "middle")}[lado]
         gris += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>'
                  f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anc}" font-family="Open Sans" font-size="22" font-weight="600" '
                  f'fill="rgba(255,255,255,.62)" stroke="#1f4f22" stroke-width="6" stroke-linejoin="round" paint-order="stroke">{loc}</text>')
@@ -73,7 +76,7 @@ def placas(d):
         f'<div class="sub">{d["bajada"]}</div>'
         f'<div class="abajo"><div class="temas-t">Destacado</div>'
         + (f'<div class="dato" style="margin-top:0;font-size:118px">{d["destacado"]}</div></div>' if d.get("destacado") else
-           f'<div class="dato" style="margin-top:0;font-size:132px">Hasta {mm(maxmm)} mm</div>'
+           f'<div class="dato" style="margin-top:0;font-size:112px;white-space:nowrap">Hasta {mm(maxmm)} mm</div>'
            f'<div class="dato-t">en {maxloc}</div></div>'),
         "", f("lluvia-01.jpg"), "hero", extra='<div class="desliza">Deslizá <span>→</span></div>', full=True))]
     out.append(("2-mapa", R.pagina(2, T,
@@ -89,7 +92,7 @@ def placas(d):
     out.append(("3-ranking", R.pagina(3, T,
         '<div><span class="chip">Ranking</span></div>'
         '<div class="t2" style="margin-top:26px">Dónde llovió más</div>'
-        f'<div class="card" style="padding:16px 40px">{barras}</div>'
+        f'<div class="card{" denso" if len(regs) > 8 else ""}" style="padding:16px 40px">{barras}</div>'
         f'<div class="b2" style="margin-top:30px;font-weight:600">{d["cierre_ranking"]}</div>',
         fuente, f("lluvia-02.jpg"), "dato")))
     out.append(("4-que-paso", R.pagina(4, T,
@@ -138,6 +141,8 @@ def placas_corto(d):
 
 if __name__ == "__main__":
     d = json.load(open(sys.argv[1]))
+    if d.get("bbox"):
+        L.LON0, L.LON1, L.LAT0, L.LAT1 = d["bbox"]
     salida = os.path.join(AQUI, "salida", "lluvia", d["fecha"]); os.makedirs(salida, exist_ok=True)
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1080, "height": 1350})
