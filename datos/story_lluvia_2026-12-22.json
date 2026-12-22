@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-22",
+  "titulo": "Lluvia de anoche<br>en la zona",
+  "bajada": "Lunes 21 a martes 22 · de las 21 h a las 9 h",
+  "registros": [["Despeñaderos", 17], ["Colonia Almada", 16], ["Almafuerte", 13], ["Oliva", 11], ["Río Tercero", 10],
+                ["Pampayasta", 4], ["Tancacha", 4], ["Las Isletillas", 1], ["San Agustín", 0], ["Corralito", 0]],
+  "nota": "Lluvia muy despareja. Una tormenta a las 21 h en el sur y el este, y lluvia de madrugada en Despeñaderos.",
+  "fuente": "Fuente: estaciones OHMC / Min. de Bioagroindustria",
+  "pregunta_titulo": "¿Y en tu campo?",
+  "sin_estacion": "Sin estación: James Craik · Las Bajadas · Monte Ralo · Villa Ascasubi. ¡Contanos!"
+}
