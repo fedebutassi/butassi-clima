@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-23",
+  "titulo": "Lluvia de<br>esta madrugada",
+  "bajada": "Miércoles 23 · entre las 3 y las 5 h",
+  "registros": [["Oliva", 12], ["Pampayasta", 10], ["Río Tercero", 6], ["Las Isletillas", 3], ["Despeñaderos", 3],
+                ["Corralito", 2], ["Colonia Almada", 2], ["San Agustín", 1], ["Tancacha", 1], ["Almafuerte", 0]],
+  "nota": "Lo más fuerte cayó en el este de la zona.",
+  "fuente": "Fuente: estaciones OHMC / Min. de Bioagroindustria",
+  "pregunta_titulo": "¿Y en tu campo?",
+  "sin_estacion": "Sin estación: James Craik · Las Bajadas · Monte Ralo · Villa Ascasubi. ¡Contanos!"
+}
