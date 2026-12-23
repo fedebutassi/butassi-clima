@@ -63,3 +63,30 @@ if __name__ == "__main__":
                 pg.set_content(html(*s, w, h), wait_until="load"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
                 r = os.path.join(out, f"saludo-{i}-{fmt}.png"); pg.screenshot(path=r); print(r)
         br.close()
+
+
+# Más opciones, solo story, sin referencias al campo.
+OPCIONES = [
+    ("navidad-a", "navidad-01.jpg", 0.45, "Feliz Navidad",
+     "Que estos días sean de mesa larga,<br>abrazos y tiempo con los que más querés."),
+    ("navidad-b", "navidad-01.jpg", 0.45, "Felices Fiestas",
+     "Gracias por cada charla, cada llamado<br>y cada confianza de este año.<br>Que lo festejes con los tuyos."),
+    ("navidad-c", "navidad-01.jpg", 0.45, "Feliz Navidad",
+     "Les deseamos una noche de paz,<br>encuentros y brindis compartidos."),
+    ("anio-nuevo-a", "navidad-03.jpg", 0.5, "Feliz 2027",
+     "Gracias por un año de trabajo compartido.<br>Que el que empieza nos siga<br>encontrando juntos."),
+    ("anio-nuevo-b", "navidad-03.jpg", 0.5, "Feliz Año Nuevo",
+     "Brindamos por los proyectos que vienen<br>y por la gente que nos acompaña."),
+    ("anio-nuevo-c", "navidad-03.jpg", 0.5, "Feliz 2027",
+     "Que sea un año de salud,<br>buenos momentos y metas cumplidas."),
+]
+
+
+def opciones():
+    out = os.path.join(RAIZ, "salida", "navidad", "opciones"); os.makedirs(out, exist_ok=True)
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1080, "height": 1920})
+        for nombre, *s in OPCIONES:
+            pg.set_content(html(*s, 1080, 1920), wait_until="load"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
+            r = os.path.join(out, f"story-{nombre}.png"); pg.screenshot(path=r); print(r)
+        br.close()
