@@ -18,6 +18,9 @@ SALUDOS = [
      "Brindamos por los que trabajan la tierra<br>todo el año. Que el 2027 traiga<br>buenas lluvias y buenas cosechas."),
     ("navidad-03.jpg", 0.5, "Feliz Navidad",
      "Les deseamos una Navidad en paz<br>y un nuevo año lleno de trabajo<br>y buenas noticias para el campo."),
+    # 4: Año Nuevo, mismo estilo que el saludo 1.
+    ("navidad-03.jpg", 0.5, "Feliz 2027",
+     "Que el año nuevo traiga buenas lluvias,<br>buenas cosechas y mucho trabajo.<br>Gracias por acompañarnos."),
 ]
 
 
