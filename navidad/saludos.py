@@ -67,6 +67,8 @@ if __name__ == "__main__":
 
 # Más opciones, solo story, sin referencias al campo.
 OPCIONES = [
+    ("navidad-final", "navidad-01.jpg", 0.45, "Feliz Navidad",
+     "Gracias por confiar en nosotros este año.<br>Les deseamos una Navidad con la mesa<br>llena, la familia cerca y muchos<br>motivos para brindar."),
     ("navidad-a", "navidad-01.jpg", 0.45, "Feliz Navidad",
      "Que estos días sean de mesa larga,<br>abrazos y tiempo con los que más querés."),
     ("navidad-b", "navidad-01.jpg", 0.45, "Felices Fiestas",
