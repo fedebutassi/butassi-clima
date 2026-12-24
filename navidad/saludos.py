@@ -75,7 +75,7 @@ OPCIONES = [
      "Gracias por cada charla, cada llamado<br>y cada confianza de este año.<br>Que lo festejes con los tuyos."),
     ("navidad-c", "navidad-01.jpg", 0.45, "Feliz Navidad",
      "Les deseamos una noche de paz,<br>encuentros y brindis compartidos."),
-    ("anio-nuevo-a", "navidad-03.jpg", 0.5, "Feliz 2027",
+    ("anio-nuevo-a", "navidad-03.jpg", 0.5, "Feliz Año Nuevo",
      "Gracias por un año de trabajo compartido.<br>Que el que empieza nos siga<br>encontrando juntos."),
     ("anio-nuevo-b", "navidad-03.jpg", 0.5, "Feliz Año Nuevo",
      "Brindamos por los proyectos que vienen<br>y por la gente que nos acompaña."),
