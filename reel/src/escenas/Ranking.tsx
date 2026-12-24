@@ -76,7 +76,7 @@ export const Ranking: React.FC<{p: Props}> = ({p}) => {
 										/>
 									</i>
 								</div>
-								<div style={{fontSize: 33, fontWeight: 700, textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: lider ? COLOR.marca : COLOR.oscuro}}>
+								<div style={{fontSize: 33, fontWeight: 700, textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: lider ? COLOR.marca : COLOR.oscuro, opacity: Math.max(0, Math.min(1, lf / 4))}}>
 									{mm(r.mm * llena)} mm
 								</div>
 							</div>

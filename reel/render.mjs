@@ -59,6 +59,7 @@ if (modo === 'escenas') {
 		...comun,
 		composition,
 		codec: 'h264',
+		imageFormat: 'png',
 		pixelFormat: 'yuv420p',
 		crf: 18,
 		x264Preset: 'veryfast',

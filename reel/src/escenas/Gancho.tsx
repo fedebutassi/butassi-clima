@@ -12,8 +12,9 @@ export const Gancho: React.FC<{p: Props}> = ({p}) => {
 	const regla = interpolate(f, [4, 22], [0, 96], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	// Cuenta de 0 al máximo en 1 s y frena con un rebote mínimo.
 	const avance = spring({frame: f - 6, fps, durationInFrames: 30, config: {damping: 14, mass: 0.6, stiffness: 120}});
-	const valor = Math.min(p.maxMm * 1.012, p.maxMm * avance);
-	const mostrado = f >= LLEGA + 6 ? p.maxMm : valor;
+	// El número nunca pasa el dato real: el rebote es solo de tamaño, no de valor.
+	const mostrado = p.maxMm * Math.min(1, avance);
+	const rebote = 1 + Math.max(0, avance - 1) * 1.5;
 	// Un único relámpago suave sobre las nubes.
 	const rayo = interpolate(f, [LLEGA - 1, LLEGA + 1, LLEGA + 4, LLEGA + 6, LLEGA + 16], [0, 0.42, 0.12, 0.26, 0], {
 		extrapolateLeft: 'clamp',
@@ -61,7 +62,7 @@ export const Gancho: React.FC<{p: Props}> = ({p}) => {
 				) : (
 					<>
 						<div style={{fontSize: 56, fontWeight: 600, lineHeight: 1.1}}>Hasta</div>
-						<div style={{fontSize: 190, lineHeight: 1, fontWeight: 700, letterSpacing: '-.02em', fontVariantNumeric: 'tabular-nums', marginTop: 6}}>
+						<div style={{fontSize: 190, lineHeight: 1, fontWeight: 700, letterSpacing: '-.02em', fontVariantNumeric: 'tabular-nums', marginTop: 6, transform: `scale(${rebote})`, transformOrigin: 'left bottom'}}>
 							{mm(mostrado)} mm
 						</div>
 						<div style={{marginTop: 18, fontSize: 46, fontWeight: 600, color: 'rgba(255,255,255,.95)'}}>en {p.maxLoc}</div>

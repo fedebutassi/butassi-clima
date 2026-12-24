@@ -45,6 +45,25 @@ el formato está documentado arriba de `resumen.py`. La variación de precios la
 Si un texto es demasiado largo o no entra en la placa, el script termina con error y dice qué acortar.
 Para probar: `./resumen.sh tests/resumen_muestra.json` (sale marcada "MUESTRA · NO PUBLICAR").
 
+## Reel de lluvia (video 1080×1920, MP4)
+```
+./reel.sh datos/lluvia_AAAA-MM-DD.json            # -> salida/lluvia/<fecha>/reel.mp4 y reel-portada.png
+./reel.sh datos/lluvia_AAAA-MM-DD.json escenas    # una imagen fija por escena, para revisar antes
+./reel.sh datos/lluvia_AAAA-MM-DD.json cuadros    # una captura por segundo
+```
+Mismo JSON y misma identidad que el carrusel de `lluvia_madrugada.py`, como reel de 23 s a 30 fps hecho con
+Remotion (carpeta `reel/`). Escenas: gancho, mapa, ranking, qué pasó y cierre con el pluviómetro. Sin audio:
+la música se agrega en Instagram. Todo el texto va dentro de la zona segura (y 250–1500, márgenes 80/130 px).
+
+- `reel/preparar.py` valida el JSON y arma los datos del video: usa las coordenadas de `lluvia.py` y
+  `lluvia_madrugada.py`, el `bbox` si viene, la misma fórmula de los círculos y ubica las etiquetas del mapa
+  para que no se pisen (si algo se toca, avisa). Si falta `bajada`, `cierre_ranking` o `nota_mapa`, omite ese
+  elemento y lo avisa. Una localidad nueva se agrega en `COORDS` / `SIN_ESTACION`, igual que para el carrusel.
+- Requisitos: Node 18+ (la primera vez `reel.sh` corre `npm install`) y Python 3 con lo mismo del carrusel.
+  Usa el Chrome/Chromium instalado; otro navegador se indica con `REMOTION_BROWSER=/ruta`.
+- Fuentes: Inter (paquete `@fontsource/inter`) y Open Sans de `assets/fonts/`, cargadas antes de renderizar.
+- Para ver y ajustar en vivo: `cd reel && npm run studio` (usa `src/ejemplo.json`, datos de prueba).
+
 ## Archivos
 - `parse_smn.py` resumen diario del pron5d · `alertas.py` alertas → datos de story · `render.py` plantillas y PNG
 - `mapa.py` mapa de departamentos (geometrías IGN en `assets/`) · `assets/logo.png` logo · `assets/icons/` Lucide (ISC)
