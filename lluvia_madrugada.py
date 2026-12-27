@@ -15,7 +15,9 @@ L.COORDS.update({
     "Río Tercero": (-64.114, -32.173, "der-sube"),
 })
 L.COORDS.update({"Colonia Almada": (-63.862, -32.031, "arriba"), "Las Isletillas": (-63.930, -32.470, "der"),
-                 "Pampayasta": (-63.645, -32.245, "abajo"), "Oliva": (-63.569, -32.041, "arriba")})
+                 "Pampayasta": (-63.645, -32.245, "abajo"), "Oliva": (-63.569, -32.041, "arriba"),
+                 # Estaciones OHMC "APRHi - Piedras Moras" y "Colonia Cocha BioagroindustriaCba" (dic 2026)
+                 "Piedras Moras": (-64.244, -32.166, "izq"), "Colonia Cocha": (-63.931, -31.947, "der")})
 SIN_ESTACION = {"James Craik": (-63.464, -32.161, "abajo"), "Monte Ralo": (-64.240, -31.911, "der"), "Villa Ascasubi": (-63.892, -32.164, "der"),
                 "Las Bajadas": (-64.330, -32.095, "izq")}
 EXTRA_CSS = """
