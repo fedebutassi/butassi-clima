@@ -3,12 +3,22 @@ Mismo lenguaje visual que las stories de clima y alertas (render.py): fondo verd
 chip blanco, eyebrow con regla dorada, tarjetas translúcidas con ícono y pie con @butassihnos.
 Uso: python3 campanas/tasa.py --fecha 29/12/2026 --tel "3571 XX-XXXX"  -> salida/campanas/tasa/*.png
 """
-import argparse, os, sys
+import argparse, base64, io, os, sys
+from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from render import CSS, LOGO  # noqa: E402
+
+
+FOTO = os.path.join(RAIZ, "assets", "fondos", "siembra", "siembra-04.jpg")
+
+
+def foto(w, h):
+    im = ImageOps.fit(ImageOps.exif_transpose(Image.open(FOTO)).convert("RGB"), (w, h), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=86)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def ico(path, clase="ic"):
@@ -23,6 +33,8 @@ I_PCT = ico('<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx
 I_WA = ('<svg viewBox="0 0 24 24" style="width:56px;height:56px;flex:none" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
 EXTRA = """
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.ov{position:absolute;inset:0;background:linear-gradient(165deg,rgba(15,38,17,.94) 0%,rgba(23,54,23,.86) 38%,rgba(34,81,42,.80) 72%,rgba(47,99,48,.86) 100%)}
 .badge.tasa{background:#f0c031;color:#173617}
 .badge .bd{width:34px;height:34px;stroke-width:2.6}
 .ic{stroke:#fff}
@@ -43,7 +55,8 @@ EXTRA = """
 def pagina(w, h, cuerpo, nota, extra="", handle=True):
     marca = ('<div class="handle">@butassihnos</div>' if handle else "") + '<div class="web">butassihnos.com.ar</div>'
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}{EXTRA}'
-            f'html,body{{width:{w}px;height:{h}px}}{extra}</style></head><body><div class="wrap">'
+            f'html,body{{width:{w}px;height:{h}px}}{extra}</style></head><body>'
+            f'<div class="bg" style="background-image:url({foto(w, h)})"></div><div class="ov"></div><div class="wrap">'
             f'<div class="top"><div class="logo"><img src="{LOGO}" alt="Butassi Hermanos"></div>'
             f'<div class="badge tasa">{I_PCT}Nueva tasa</div></div>{cuerpo}</div>'
             f'<div class="pie"><div class="fuente">{nota}</div><div class="marca">{marca}</div></div></body></html>')
